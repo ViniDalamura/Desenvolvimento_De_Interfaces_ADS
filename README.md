@@ -178,7 +178,7 @@ Desenvolvimento_Interface_ADS_B/
 1. Clone ou baixe o repositório:
 
 ```bash
-git clone https://github.com/rayanjusto/Desenvolvimento_Interface_ADS_B.git
+git clone https://github.com/ViniDalamura/Desenvolvimento_Interfaces_ADS.git
 ```
 
 2. Abra o diretório da atividade desejada.
