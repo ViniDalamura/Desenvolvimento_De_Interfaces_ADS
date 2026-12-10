@@ -1,11 +1,11 @@
-# Desenvolvimento de Interface — ADS B
+# Desenvolvimento_De_Interfaces_ADS
 
 Repositório de atividades práticas da disciplina **Desenvolvimento de Interface** do curso de Análise e Desenvolvimento de Sistemas.
 
 ## Estrutura completa do repositório
 
-```text
-Desenvolvimento_Interface_ADS_B/
+```
+Desenvolvimento_De_Interfaces_ADS/
 ├── FrameworkCSS/
 │   ├── calculadora-media/
 │   │   ├── index.html
@@ -152,33 +152,33 @@ Desenvolvimento_Interface_ADS_B/
 
 ### JavaScript
 
-- [`Aula 01`](./JavaScript/aula01-javascript/) — primeiros scripts e exercícios no console.
-- [`Aula 02`](./JavaScript/aula02-javascript/) — exercícios de fixação e laboratórios.
-- [`Aula 03`](./JavaScript/aula03-javascript/) — calculadora de média.
-- [`Exercícios gerais`](./JavaScript/Exercícios/) — lista adicional de exercícios.
+- [`Aula 01`](JavaScript/aula01-javascript) — primeiros scripts e exercícios no console.
+- [`Aula 02`](JavaScript/aula02-javascript) — exercícios de fixação e laboratórios.
+- [`Aula 03`](JavaScript/aula03-javascript) — calculadora de média.
+- [`Exercícios gerais`](JavaScript/Exercícios) — lista adicional de exercícios.
 
 ### Projeto web
 
-- [`Aula 01`](./projeto-web/aula01-javascript/) — laboratórios e primeira aplicação.
-- [`Aula 02`](./projeto-web/aula02-javascript/) — exercícios de fixação e laboratórios com registros.
-- [`Aula 03`](./projeto-web/aula03-javascript/) — calculadora de média e registros de testes.
-- [`Primeira página HTML5`](./projeto-web/primeira-paginahtml5/) — página introdutória em HTML5.
+- [`Aula 01`](projeto-web/aula01-javascript) — laboratórios e primeira aplicação.
+- [`Aula 02`](projeto-web/aula02-javascript) — exercícios de fixação e laboratórios com registros.
+- [`Aula 03`](projeto-web/aula03-javascript) — calculadora de média e registros de testes.
+- [`Primeira página HTML5`](projeto-web/primeira-paginahtml5) — página introdutória em HTML5.
 
 ### Framework CSS
 
-- [`Calculadora de média`](./FrameworkCSS/calculadora-media/) — aplicação construída na unidade sobre frameworks CSS.
+- [`Calculadora de média`](FrameworkCSS/calculadora-media) — aplicação construída na unidade sobre frameworks CSS.
 
 ### Portfólio
 
-- [`Versão HTML, CSS e JavaScript`](./Portfolio/Portfolio_TI_HTML_CSS_JS.html)
-- [`Versão Bootstrap e Vue`](./Portfolio/Portfolio_TI_Bootstrap_Vue.html)
+- [`Versão HTML, CSS e JavaScript`](Portfolio/Portfolio_TI_HTML_CSS_JS.html)
+- [`Versão Bootstrap e Vue`](Portfolio/Portfolio_TI_Bootstrap_Vue.html)
 
 ## Como executar
 
 1. Clone ou baixe o repositório:
 
-```bash
-git clone https://github.com/ViniDalamura/Desenvolvimento_Interfaces_ADS.git
+```
+git clone https://github.com/ViniDalamura/Desenvolvimento_De_Interfaces_ADS.git
 ```
 
 2. Abra o diretório da atividade desejada.
@@ -197,11 +197,11 @@ Não há etapa obrigatória de instalação ou dependências externas para a mai
 
 ## Documentação específica
 
-- [`FrameworkCSS/README.md`](./FrameworkCSS/README.md)
-- [`JavaScript/README.md`](./JavaScript/README.md)
-- [`Portfolio/Readme.md`](./Portfolio/Readme.md)
-- [`projeto-web/README.md`](./projeto-web/README.md)
+- [`FrameworkCSS/README.md`](FrameworkCSS/README.md)
+- [`JavaScript/README.md`](JavaScript/README.md)
+- [`Portfolio/Readme.md`](Portfolio/Readme.md)
+- [`projeto-web/README.md`](projeto-web/README.md)
 
 ## Licença
 
-Este repositório está licenciado sob a licença **Creative Commons CC0 1.0 Universal**. Consulte o arquivo [`LICENSE`](./LICENSE) para mais informações.
+Este repositório está licenciado sob a licença **Creative Commons CC0 1.0 Universal**. Consulte o arquivo [`LICENSE`](LICENSE) para mais informações.
