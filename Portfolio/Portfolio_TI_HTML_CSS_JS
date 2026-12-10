@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio de Vini Dalamura</title>
+  <meta name="description" content="Portfólio de Vini Dalamura, estudante de Análise e Desenvolvimento de Sistemas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --papel: #F3F6FA;
+      --tinta: #13203A;
+      --cobalto: #2457F5;
+      --cobalto-escuro: #1A3FB8;
+      --girassol: #F2A900;
+      --linha: #CBD5E4;
+      --suave: #5A6A85;
+      --titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--papel);
+      color: var(--tinta);
+      font-family: "Public Sans", system-ui, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      border-top: 8px solid var(--girassol);
+    }
+
+    a { color: var(--cobalto); }
+    :focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; }
+
+    .wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+
+    /* Topo e menu */
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      padding: 1.25rem 0;
+    }
+    .marca {
+      font-family: var(--titulo);
+      font-weight: 800;
+      color: var(--tinta);
+      text-decoration: none;
+    }
+    .topo ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+    .topo ul a { color: var(--tinta); font-weight: 600; text-decoration: none; }
+    .topo ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Início */
+    .hero { padding: clamp(3rem, 10vw, 7rem) 0 clamp(2.5rem, 7vw, 5rem); }
+    .hero h1 {
+      font-family: var(--titulo);
+      font-weight: 800;
+      font-size: clamp(3rem, 11vw, 7.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.5rem;
+    }
+    .hero p { max-width: 34rem; font-size: 1.2rem; margin: 0 0 2rem; }
+    .botoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .botao {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border: 2px solid var(--cobalto);
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .botao.cheio { background: var(--cobalto); color: #fff; }
+    .botao.cheio:hover { background: var(--cobalto-escuro); border-color: var(--cobalto-escuro); }
+    .botao.vazio { color: var(--cobalto); }
+    .botao.vazio:hover { background: #E6ECFD; }
+
+    /* Seções */
+    section { padding: 3rem 0; border-top: 1px solid var(--linha); }
+    h2 {
+      font-family: var(--titulo);
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: -0.01em;
+      margin: 0 0 1.25rem;
+    }
+    .sobre p { max-width: 40rem; margin: 0 0 1rem; }
+
+    /* Tecnologias */
+    .lista-tec {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem 2rem;
+    }
+    .lista-tec strong { display: block; }
+    .lista-tec span { color: var(--suave); }
+
+    /* Projetos */
+    .filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .filtros button {
+      font: inherit;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border: 2px solid var(--cobalto);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--cobalto);
+      cursor: pointer;
+    }
+    .filtros button:hover { background: #E6ECFD; }
+    .filtros button[aria-pressed="true"] { background: var(--cobalto); color: #fff; }
+
+    .projetos { list-style: none; margin: 0; padding: 0; }
+    .projeto {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem 2rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--linha);
+    }
+    .projeto h3 { font-family: var(--titulo); font-size: 1.25rem; margin: 0; }
+    .projeto p { max-width: 36rem; margin: 0.25rem 0 0.6rem; color: var(--suave); }
+    .projeto .ver { align-self: start; font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+    .tags li {
+      font-size: 0.85rem;
+      padding: 0.1rem 0.6rem;
+      border: 1px solid var(--linha);
+      border-radius: 4px;
+      background: #fff;
+    }
+    @media (max-width: 600px) { .projeto { grid-template-columns: 1fr; } }
+
+    /* Contato e rodapé */
+    .contato ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+    footer { padding: 2rem 0 3rem; border-top: 1px solid var(--linha); color: var(--suave); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topo">
+      <a class="marca" href="#inicio" data-nome>Vini Dalamura</a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#sobre">Sobre mim</a></li>
+          <li><a href="#tecnologias">Tecnologias</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero" id="inicio">
+        <h1 data-nome>Vini Dalamura</h1>
+        <p>Estudante de <span data-curso>Análise e Desenvolvimento de Sistemas</span>. Desenvolvo páginas web com HTML, CSS e JavaScript.</p>
+        <div class="botoes">
+          <a class="botao cheio" href="#projetos">Ver projetos</a>
+          <a class="botao vazio" id="link-github" href="https://github.com/ViniDalamura">Abrir GitHub</a>
+        </div>
+      </div>
+
+      <section class="sobre" id="sobre">
+        <h2>Sobre mim</h2>
+        <!-- Edite estes parágrafos com a sua história -->
+        <p>Sou estudante de Análise e Desenvolvimento de Sistemas e estou aprendendo a construir interfaces web.</p>
+        <p>Na disciplina de Desenvolvimento de Interface, criei formulários, calculadoras e páginas em HTML, CSS e JavaScript, e organizei cada atividade em um repositório no GitHub.</p>
+      </section>
+
+      <section id="tecnologias">
+        <h2>Tecnologias</h2>
+        <ul class="lista-tec" id="lista-tec"></ul>
+      </section>
+
+      <section id="projetos">
+        <h2>Projetos</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar projetos por tecnologia"></div>
+        <ul class="projetos" id="projetos-lista"></ul>
+      </section>
+
+      <section class="contato" id="contato">
+        <h2>Contato</h2>
+        <ul id="lista-contato"></ul>
+      </section>
+    </main>
+
+    <footer>
+      &copy; <span id="ano"></span> <span data-nome>Vini Dalamura</span>
+    </footer>
+  </div>
+
+  <script>
+    // ===== Seus dados: edite aqui =====
+    const perfil = {
+      nome: "Vini Dalamura",
+      curso: "Análise e Desenvolvimento de Sistemas",
+      github: "https://github.com/ViniDalamura",
+      email: "",     // preencha para mostrar o e-mail na página
+      linkedin: ""   // preencha com o link do perfil para mostrar o LinkedIn
+    };
+
+    const repositorio = "https://github.com/ViniDalamura/Desenvolvimento_De_Interfaces_ADS/tree/main/";
+
+    const tecnologias = [
+      { nome: "HTML5", uso: "Estrutura das páginas e dos formulários." },
+      { nome: "CSS3", uso: "Layout, cores e adaptação a telas pequenas." },
+      { nome: "JavaScript", uso: "Lógica, eventos e manipulação do DOM." },
+      { nome: "Git e GitHub", uso: "Versionamento e publicação das atividades." },
+      { nome: "VS Code", uso: "Editor usado para escrever e testar o código." }
+    ];
+
+    // "pasta" é o caminho da atividade dentro do repositório: ajuste se o seu for diferente
+    const projetos = [
+      {
+        titulo: "Primeira página HTML5",
+        descricao: "Página introdutória com título, parágrafos, lista, link e imagem.",
+        tags: ["HTML"],
+        pasta: "projetos-web/primeira-pagina-html5"
+      },
+      {
+        titulo: "Cadastro simples",
+        descricao: "Formulário que recebe os dados da pessoa e mostra o resultado na tela.",
+        tags: ["HTML", "JavaScript"],
+        pasta: "projetos-web/aula01-javascript/lab01-cadastro-simples"
+      },
+      {
+        titulo: "Calculadora de operações",
+        descricao: "Calculadora com as operações básicas, feita com HTML e JavaScript.",
+        tags: ["HTML", "JavaScript"],
+        pasta: "projetos-web/aula01-javascript/lab02-calculadora-operacoes"
+      },
+      {
+        titulo: "Calculadora de média",
+        descricao: "Calcula a média de duas notas e informa se o aluno está aprovado, em recuperação ou reprovado.",
+        tags: ["HTML", "JavaScript", "Bootstrap"],
+        pasta: "FrameworkCSS/calculadora-media"
+      }
+    ];
+    // ===== Fim dos seus dados =====
+
+    document.querySelectorAll("[data-nome]").forEach(function (el) { el.textContent = perfil.nome; });
+    document.querySelectorAll("[data-curso]").forEach(function (el) { el.textContent = perfil.curso; });
+    document.getElementById("link-github").href = perfil.github;
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    // Tecnologias
+    const listaTec = document.getElementById("lista-tec");
+    tecnologias.forEach(function (t) {
+      const item = document.createElement("li");
+      const nome = document.createElement("strong");
+      const uso = document.createElement("span");
+      nome.textContent = t.nome;
+      uso.textContent = t.uso;
+      item.append(nome, uso);
+      listaTec.append(item);
+    });
+
+    // Projetos com filtro por tecnologia
+    const areaFiltros = document.getElementById("filtros");
+    const listaProjetos = document.getElementById("projetos-lista");
+    const todasTags = ["Todos"];
+    projetos.forEach(function (p) {
+      p.tags.forEach(function (t) {
+        if (!todasTags.includes(t)) todasTags.push(t);
+      });
+    });
+    let filtroAtivo = "Todos";
+
+    function desenharProjetos() {
+      listaProjetos.replaceChildren();
+      projetos
+        .filter(function (p) { return filtroAtivo === "Todos" || p.tags.includes(filtroAtivo); })
+        .forEach(function (p) {
+          const item = document.createElement("li");
+          item.className = "projeto";
+
+          const texto = document.createElement("div");
+          const titulo = document.createElement("h3");
+          const descricao = document.createElement("p");
+          const tags = document.createElement("ul");
+          titulo.textContent = p.titulo;
+          descricao.textContent = p.descricao;
+          tags.className = "tags";
+          p.tags.forEach(function (t) {
+            const tag = document.createElement("li");
+            tag.textContent = t;
+            tags.append(tag);
+          });
+          texto.append(titulo, descricao, tags);
+
+          const link = document.createElement("a");
+          link.className = "ver";
+          link.href = repositorio + p.pasta;
+          link.textContent = "Ver código no GitHub";
+          link.setAttribute("aria-label", "Ver o código de " + p.titulo + " no GitHub");
+
+          item.append(texto, link);
+          listaProjetos.append(item);
+        });
+    }
+
+    const botoes = todasTags.map(function (tag) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = tag;
+      botao.setAttribute("aria-pressed", String(tag === filtroAtivo));
+      botao.addEventListener("click", function () {
+        filtroAtivo = tag;
+        botoes.forEach(function (b) { b.setAttribute("aria-pressed", String(b === botao)); });
+        desenharProjetos();
+      });
+      areaFiltros.append(botao);
+      return botao;
+    });
+    desenharProjetos();
+
+    // Contato
+    const listaContato = document.getElementById("lista-contato");
+    function adicionarContato(rotulo, texto, endereco) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = endereco;
+      link.textContent = texto;
+      item.append(rotulo + ": ", link);
+      listaContato.append(item);
+    }
+    adicionarContato("GitHub", perfil.github.replace("https://", ""), perfil.github);
+    if (perfil.email) adicionarContato("E-mail", perfil.email, "mailto:" + perfil.email);
+    if (perfil.linkedin) adicionarContato("LinkedIn", perfil.linkedin.replace("https://", ""), perfil.linkedin);
+  </script>
+</body>
+</html>
